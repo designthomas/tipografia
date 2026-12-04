@@ -52,7 +52,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 <script>
 const D=[{"n": "Joyful Sans", "s": "Anelise Damasceno", "f": "Joyful_Sans.otf", "t": "opentype"}, {"n": "AdhdFont", "s": "Bernardo Augusto Allig Alves", "f": "AdhdFont-Regular.ttf", "t": "truetype"}, {"n": "Lias Fonts", "s": "Cecilia Martins", "f": "liasfonts-Regular.otf", "t": "opentype"}, {"n": "Interlinked", "s": "Fabian Vargas Maixner", "f": "interlinked.otf", "t": "opentype"}, {"n": "Velmora", "s": "Gabriel Bernardo Poletto", "f": "Velmora.ttf", "t": "truetype"}, {"n": "Amassura", "s": "Guilherme Kuyava", "f": "Amassura.otf", "t": "opentype"}, {"n": "Broken Bones", "s": "Henrique Piccinini Gazzoni", "f": "Broken-Bones-Regular.ttf", "t": "truetype"}, {"n": "Jackfonts Regular", "s": "Jaqueline Gonçalves da Silva", "f": "Jackfonts-Regular.otf", "t": "opentype"}, {"n": "Floral 90", "s": "Kaliél Cardoso Custódio", "f": "vulto_fonte_.otf", "t": "opentype"}, {"n": "Byuldisans Alternate", "s": "Leticia Godinho Raffo", "f": "BYULDISANS_ALTERNATE.otf", "t": "opentype"}, {"n": "Subcomum Rupestre", "s": "Lucas Mateus Pedroz", "f": "Subcomum_Rupestre.otf", "t": "opentype"}, {"n": "Maria Fonts", "s": "Maria Antônia Dalcin Leff", "f": "MariaFontes-Regular.otf", "t": "opentype"}, {"n": "Strellvra", "s": "Morgana Soresina Iora", "f": "strellvra.otf", "t": "opentype"}, {"n": "Dabbadoo", "s": "Rafaela Werberich Figueiredo", "f": "DABBADOO.otf", "t": "opentype"}, {"n": "Agreas", "s": "Verena Dara Gallina", "f": "Agreas.otf", "t": "opentype"}, {"n": "Boxy Bold Font", "s": "Vitor Fabris Magro", "f": "BoxyBoldFont.otf", "t": "opentype"}];
 const st=document.createElement('style');
-st.textContent=D.map((f,i)=>'@font-face{font-family:"tp'+i+'";src:url("fonts/'+encodeURI(f.f)+'") format("'+f.t+'");font-display:swap}').join('\n');
+st.textContent=D.map((f,i)=>'@font-face{font-family:"tp'+i+'";src:url("'+encodeURI(f.f)+'") format("'+f.t+'"),url("fonts/'+encodeURI(f.f)+'") format("'+f.t+'");font-display:swap}').join('\n');
 document.head.appendChild(st);
 const fam=i=>'"tp'+i+'","Bricolage Grotesque",sans-serif';
 const hero=document.getElementById('hero');
@@ -63,7 +63,7 @@ D.forEach((f,i)=>{
   const info=document.createElement('div');info.className='info';
   const h=document.createElement('h2');h.textContent=f.n;
   const p=document.createElement('p');p.textContent='por '+f.s;
-  const a=document.createElement('a');a.className='btn';a.href='fonts/'+encodeURI(f.f);a.download=f.f;a.textContent='Baixar fonte';
+  const a=document.createElement('a');a.className='btn';a.href=encodeURI(f.f);a.download=f.f;a.textContent='Baixar fonte';
   a.setAttribute('aria-label','Baixar '+f.n);
   info.append(h,p,a);
   const sp=document.createElement('p');sp.className='spec';sp.style.fontFamily=fam(i);sp.textContent=document.getElementById('txt').value;
