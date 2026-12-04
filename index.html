@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fontes da turma de Tipografia – Design Gráfico UPF</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap">
+<style>
+:root{--bg:#EDEFF2;--ink:#14213D;--mute:#44516F;--acc:#2438FF;--accfg:#fff;--field:#FFE45C;--fieldfg:#14213D;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1527;--ink:#E8ECF8;--mute:#9AA6C6;--acc:#93A3FF;--accfg:#0B1020;--field:#F2D94A;--fieldfg:#14213D}}
+:root[data-theme="dark"]{--bg:#0F1527;--ink:#E8ECF8;--mute:#9AA6C6;--acc:#93A3FF;--accfg:#0B1020;--field:#F2D94A;--fieldfg:#14213D}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 28px}
+h1{margin:0;font-size:clamp(52px,15vw,190px);line-height:.95;font-weight:400;letter-spacing:0;word-break:break-word}
+h1 span{display:inline-block}
+header p{max-width:52ch;margin:20px 0 0;font-size:19px;color:var(--mute)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:12px;padding-bottom:12px}
+.bar input[type=text]{flex:1 1 280px;min-width:0;font:inherit;font-size:18px;padding:9px 12px;border:2px solid var(--ink);border-radius:0;background:var(--field);color:var(--fieldfg)}
+.bar label{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+input[type=range]{width:140px;accent-color:var(--acc)}
+button,a.btn{display:inline-block;text-decoration:none;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;background:var(--acc);color:var(--accfg);border:2px solid var(--acc);border-radius:0;padding:11px 16px}
+button:hover,a.btn:hover{background:transparent;color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:12px 28px;padding:28px 0;border-bottom:2px solid var(--ink)}
+.info h2{margin:0;font-size:20px;line-height:1.2}
+.info p{margin:4px 0 16px;color:var(--mute);font-size:15px}
+.spec{font-size:var(--sz,64px);line-height:1.12;overflow-wrap:anywhere;min-width:0;margin:0}
+#note{display:none;margin:16px 0 0;color:var(--mute)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media (max-width:700px){.row{grid-template-columns:1fr}header{padding-top:32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="hero" aria-label="Tipografia"></h1>
+<p>16 fontes desenhadas pelos alunos de Design Gráfico da UPF. Digite um texto para ver em todas e baixe a que quiser.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+<input id="txt" type="text" maxlength="90" value="Um pequeno jabuti xereta viu dez cegonhas felizes" aria-label="Texto de teste">
+<label>Tamanho <input id="sz" type="range" min="24" max="120" value="64" aria-label="Tamanho do texto"></label>
+<a id="all" class="btn" href="fontes-tipografia-upf.zip" download>Baixar todas (.zip)</a>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap">Tipografia, Design Gráfico, UPF, 2026/2. Baixe o arquivo da fonte (.otf ou .ttf) e instale no computador. As fontes são trabalhos dos autores indicados.</div></footer>
+<script>
+const D=[{"n": "Joyful Sans", "s": "Anelise Damasceno", "f": "Joyful_Sans.otf", "t": "opentype"}, {"n": "AdhdFont", "s": "Bernardo Augusto Allig Alves", "f": "AdhdFont-Regular.ttf", "t": "truetype"}, {"n": "Lias Fonts", "s": "Cecilia Martins", "f": "liasfonts-Regular.otf", "t": "opentype"}, {"n": "Interlinked", "s": "Fabian Vargas Maixner", "f": "interlinked.otf", "t": "opentype"}, {"n": "Velmora", "s": "Gabriel Bernardo Poletto", "f": "Velmora.ttf", "t": "truetype"}, {"n": "Amassura", "s": "Guilherme Kuyava", "f": "Amassura.otf", "t": "opentype"}, {"n": "Broken Bones", "s": "Henrique Piccinini Gazzoni", "f": "Broken-Bones-Regular.ttf", "t": "truetype"}, {"n": "Jackfonts Regular", "s": "Jaqueline Gonçalves da Silva", "f": "Jackfonts-Regular.otf", "t": "opentype"}, {"n": "Floral 90", "s": "Kaliél Cardoso Custódio", "f": "vulto_fonte_.otf", "t": "opentype"}, {"n": "Byuldisans Alternate", "s": "Leticia Godinho Raffo", "f": "BYULDISANS_ALTERNATE.otf", "t": "opentype"}, {"n": "Subcomum Rupestre", "s": "Lucas Mateus Pedroz", "f": "Subcomum_Rupestre.otf", "t": "opentype"}, {"n": "Maria Fonts", "s": "Maria Antônia Dalcin Leff", "f": "MariaFontes-Regular.otf", "t": "opentype"}, {"n": "Strellvra", "s": "Morgana Soresina Iora", "f": "strellvra.otf", "t": "opentype"}, {"n": "Dabbadoo", "s": "Rafaela Werberich Figueiredo", "f": "DABBADOO.otf", "t": "opentype"}, {"n": "Agreas", "s": "Verena Dara Gallina", "f": "Agreas.otf", "t": "opentype"}, {"n": "Boxy Bold Font", "s": "Vitor Fabris Magro", "f": "BoxyBoldFont.otf", "t": "opentype"}];
+const st=document.createElement('style');
+st.textContent=D.map((f,i)=>'@font-face{font-family:"tp'+i+'";src:url("fonts/'+encodeURI(f.f)+'") format("'+f.t+'");font-display:swap}').join('\n');
+document.head.appendChild(st);
+const fam=i=>'"tp'+i+'","Bricolage Grotesque",sans-serif';
+const hero=document.getElementById('hero');
+"Tipografia".split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.fontFamily=fam((i*5+1)%D.length);hero.appendChild(s)});
+const list=document.getElementById('list'),specs=[];
+D.forEach((f,i)=>{
+  const r=document.createElement('section');r.className='row';
+  const info=document.createElement('div');info.className='info';
+  const h=document.createElement('h2');h.textContent=f.n;
+  const p=document.createElement('p');p.textContent='por '+f.s;
+  const a=document.createElement('a');a.className='btn';a.href='fonts/'+encodeURI(f.f);a.download=f.f;a.textContent='Baixar fonte';
+  a.setAttribute('aria-label','Baixar '+f.n);
+  info.append(h,p,a);
+  const sp=document.createElement('p');sp.className='spec';sp.style.fontFamily=fam(i);sp.textContent=document.getElementById('txt').value;
+  specs.push(sp);r.append(info,sp);list.appendChild(r);
+});
+document.getElementById('txt').addEventListener('input',e=>{const v=e.target.value||'Digite um texto';specs.forEach(s=>s.textContent=v)});
+document.getElementById('sz').addEventListener('input',e=>document.documentElement.style.setProperty('--sz',e.target.value+'px'));
+</script>
+</body>
+</html>
